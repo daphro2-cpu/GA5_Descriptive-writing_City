@@ -12,6 +12,7 @@ body {
     padding: 20px;
 }
 h1 { text-align: center; }
+
 .section {
     background: white;
     padding: 20px;
@@ -20,6 +21,7 @@ h1 { text-align: center; }
     border-radius: 15px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
+
 .choice, .word {
     display: inline-block;
     padding: 10px 14px;
@@ -28,11 +30,16 @@ h1 { text-align: center; }
     background: #e5e7eb;
     cursor: pointer;
 }
-.choice:hover, .word:hover { background: #bfdbfe; }
+
+.choice:hover, .word:hover {
+    background: #bfdbfe;
+}
+
 .selected {
     background: #60a5fa !important;
     color: white;
 }
+
 button {
     padding: 10px 15px;
     margin: 10px 5px;
@@ -42,11 +49,14 @@ button {
     color: white;
     cursor: pointer;
 }
+
 .hidden { display: none; }
+
 .feedback {
     font-weight: bold;
     margin-top: 10px;
 }
+
 .model {
     background: #eef6ff;
     padding: 15px;
@@ -63,22 +73,46 @@ button {
 <!-- PART 1 -->
 <div class="section">
 <h2>Part 1: What kind of idea is it?</h2>
-<p>Choose the correct category.</p>
 
 <p><b>1. Tokyo Tower</b></p>
-<span class="choice" onclick="checkMC(this, true)">Thing to see</span>
-<span class="choice" onclick="checkMC(this, false)">Food</span>
-<span class="choice" onclick="checkMC(this, false)">Weather</span>
+<span class="choice" onclick="checkMC(this,true)">Thing to see</span>
+<span class="choice" onclick="checkMC(this,false)">Food</span>
+<span class="choice" onclick="checkMC(this,false)">Weather</span>
 
 <p><b>2. Watch a festival</b></p>
-<span class="choice" onclick="checkMC(this, false)">Food</span>
-<span class="choice" onclick="checkMC(this, true)">Thing to do</span>
-<span class="choice" onclick="checkMC(this, false)">Location</span>
+<span class="choice" onclick="checkMC(this,false)">Food</span>
+<span class="choice" onclick="checkMC(this,true)">Thing to do</span>
+<span class="choice" onclick="checkMC(this,false)">Location</span>
 
 <p><b>3. Ramen</b></p>
-<span class="choice" onclick="checkMC(this, false)">Thing to see</span>
-<span class="choice" onclick="checkMC(this, false)">Transport</span>
-<span class="choice" onclick="checkMC(this, true)">Food</span>
+<span class="choice" onclick="checkMC(this,false)">Thing to see</span>
+<span class="choice" onclick="checkMC(this,false)">Transport</span>
+<span class="choice" onclick="checkMC(this,true)">Food</span>
+
+<p><b>4. A peaceful garden</b></p>
+<span class="choice" onclick="checkMC(this,true)">Thing to see</span>
+<span class="choice" onclick="checkMC(this,false)">Food</span>
+<span class="choice" onclick="checkMC(this,false)">Weather</span>
+
+<p><b>5. Take photos of the skyline</b></p>
+<span class="choice" onclick="checkMC(this,false)">Food</span>
+<span class="choice" onclick="checkMC(this,true)">Thing to do</span>
+<span class="choice" onclick="checkMC(this,false)">Basic fact</span>
+
+<p><b>6. Street snacks</b></p>
+<span class="choice" onclick="checkMC(this,false)">Thing to see</span>
+<span class="choice" onclick="checkMC(this,true)">Food</span>
+<span class="choice" onclick="checkMC(this,false)">Transport</span>
+
+<p><b>7. An old temple</b></p>
+<span class="choice" onclick="checkMC(this,true)">Thing to see</span>
+<span class="choice" onclick="checkMC(this,false)">Food</span>
+<span class="choice" onclick="checkMC(this,false)">Thing to buy</span>
+
+<p><b>8. Join a tea ceremony</b></p>
+<span class="choice" onclick="checkMC(this,false)">Thing to see</span>
+<span class="choice" onclick="checkMC(this,true)">Thing to do</span>
+<span class="choice" onclick="checkMC(this,false)">Food</span>
 
 <br>
 <button onclick="showPart('part2')">Next</button>
@@ -89,19 +123,54 @@ button {
 <h2>Part 2: Choose the best sensory word</h2>
 
 <p><b>1. The market is very...</b></p>
-<span class="choice" onclick="checkMC(this, true)">noisy</span>
-<span class="choice" onclick="checkMC(this, false)">soft</span>
-<span class="choice" onclick="checkMC(this, false)">sweet</span>
+<span class="choice" onclick="checkMC(this,true)">noisy</span>
+<span class="choice" onclick="checkMC(this,false)">soft</span>
+<span class="choice" onclick="checkMC(this,false)">sweet</span>
 
 <p><b>2. The flowers smell...</b></p>
-<span class="choice" onclick="checkMC(this, false)">loud</span>
-<span class="choice" onclick="checkMC(this, true)">fresh</span>
-<span class="choice" onclick="checkMC(this, false)">slippery</span>
+<span class="choice" onclick="checkMC(this,false)">loud</span>
+<span class="choice" onclick="checkMC(this,true)">fresh</span>
+<span class="choice" onclick="checkMC(this,false)">slippery</span>
 
 <p><b>3. The noodles taste...</b></p>
-<span class="choice" onclick="checkMC(this, false)">crowded</span>
-<span class="choice" onclick="checkMC(this, true)">spicy</span>
-<span class="choice" onclick="checkMC(this, false)">pink</span>
+<span class="choice" onclick="checkMC(this,false)">crowded</span>
+<span class="choice" onclick="checkMC(this,true)">spicy</span>
+<span class="choice" onclick="checkMC(this,false)">pink</span>
+
+<p><b>4. The lights look...</b></p>
+<span class="choice" onclick="checkMC(this,true)">bright</span>
+<span class="choice" onclick="checkMC(this,false)">fishy</span>
+<span class="choice" onclick="checkMC(this,false)">quiet</span>
+
+<p><b>5. The sushi feels...</b></p>
+<span class="choice" onclick="checkMC(this,false)">noisy</span>
+<span class="choice" onclick="checkMC(this,true)">cool</span>
+<span class="choice" onclick="checkMC(this,false)">crowded</span>
+
+<p><b>6. The beach feels...</b></p>
+<span class="choice" onclick="checkMC(this,false)">spicy</span>
+<span class="choice" onclick="checkMC(this,true)">relaxing</span>
+<span class="choice" onclick="checkMC(this,false)">fishy</span>
+
+<p><b>7. The festival sounds...</b></p>
+<span class="choice" onclick="checkMC(this,true)">lively</span>
+<span class="choice" onclick="checkMC(this,false)">soft</span>
+<span class="choice" onclick="checkMC(this,false)">fresh</span>
+
+<p><b>8. The dessert tastes...</b></p>
+<span class="choice" onclick="checkMC(this,false)">crowded</span>
+<span class="choice" onclick="checkMC(this,false)">noisy</span>
+<span class="choice" onclick="checkMC(this,true)">sweet</span>
+
+<p><b>9. The old street looks...</b></p>
+<span class="choice" onclick="checkMC(this,true)">historic</span>
+<span class="choice" onclick="checkMC(this,false)">slippery</span>
+<span class="choice" onclick="checkMC(this,false)">spicy</span>
+
+<p><b>10. The seafood smells...</b></p>
+<span class="choice" onclick="checkMC(this,false)">modern</span>
+<span class="choice" onclick="checkMC(this,true)">fishy</span>
+<span class="choice" onclick="checkMC(this,false)">peaceful</span>
 
 <br>
 <button onclick="showPart('part3')">Next</button>
@@ -109,105 +178,89 @@ button {
 
 <!-- PART 3 -->
 <div class="section hidden" id="part3">
-<h2>Part 3: Build Your City Description</h2>
-<p>Click one choice from each group.</p>
+<h2>Part 3: Build Your Description</h2>
 
 <h3>Choose a city</h3>
-<span class="word city" onclick="selectOne(this, 'city')">Tokyo</span>
-<span class="word city" onclick="selectOne(this, 'city')">Osaka</span>
-<span class="word city" onclick="selectOne(this, 'city')">Harbin</span>
-<span class="word city" onclick="selectOne(this, 'city')">Dubai</span>
+<span class="word city" onclick="selectOne(this,'city')">Tokyo</span>
+<span class="word city" onclick="selectOne(this,'city')">Osaka</span>
+<span class="word city" onclick="selectOne(this,'city')">Harbin</span>
+<span class="word city" onclick="selectOne(this,'city')">Dubai</span>
 
-<h3>Choose a general description</h3>
-<span class="word desc" onclick="selectOne(this, 'desc')">exciting and modern</span>
-<span class="word desc" onclick="selectOne(this, 'desc')">beautiful and peaceful</span>
-<span class="word desc" onclick="selectOne(this, 'desc')">busy and colorful</span>
+<h3>Choose a description</h3>
+<span class="word desc" onclick="selectOne(this,'desc')">exciting and modern</span>
+<span class="word desc" onclick="selectOne(this,'desc')">beautiful and peaceful</span>
+<span class="word desc" onclick="selectOne(this,'desc')">busy and colorful</span>
 
 <h3>Choose something to see</h3>
-<span class="word see" onclick="selectOne(this, 'see')">bright skyscrapers</span>
-<span class="word see" onclick="selectOne(this, 'see')">old temples</span>
-<span class="word see" onclick="selectOne(this, 'see')">beautiful gardens</span>
-<span class="word see" onclick="selectOne(this, 'see')">snow sculptures</span>
+<span class="word see" onclick="selectOne(this,'see')">bright skyscrapers</span>
+<span class="word see" onclick="selectOne(this,'see')">old temples</span>
+<span class="word see" onclick="selectOne(this,'see')">beautiful gardens</span>
+<span class="word see" onclick="selectOne(this,'see')">snow sculptures</span>
 
 <h3>Choose something to do</h3>
-<span class="word do" onclick="selectOne(this, 'do')">watch a lively festival</span>
-<span class="word do" onclick="selectOne(this, 'do')">walk through a quiet park</span>
-<span class="word do" onclick="selectOne(this, 'do')">visit a famous landmark</span>
-<span class="word do" onclick="selectOne(this, 'do')">take photos of scenic views</span>
+<span class="word do" onclick="selectOne(this,'do')">watch a lively festival</span>
+<span class="word do" onclick="selectOne(this,'do')">walk in a quiet park</span>
+<span class="word do" onclick="selectOne(this,'do')">visit a famous landmark</span>
+<span class="word do" onclick="selectOne(this,'do')">take photos</span>
 
 <h3>Choose food</h3>
-<span class="word food" onclick="selectOne(this, 'food')">hot and spicy noodles</span>
-<span class="word food" onclick="selectOne(this, 'food')">fresh and soft sushi</span>
-<span class="word food" onclick="selectOne(this, 'food')">crispy street food</span>
-<span class="word food" onclick="selectOne(this, 'food')">sweet local desserts</span>
+<span class="word food" onclick="selectOne(this,'food')">hot and spicy noodles</span>
+<span class="word food" onclick="selectOne(this,'food')">fresh sushi</span>
+<span class="word food" onclick="selectOne(this,'food')">crispy street food</span>
+<span class="word food" onclick="selectOne(this,'food')">sweet desserts</span>
 
 <br>
 <button onclick="generateParagraph()">Make My Paragraph</button>
-<button onclick="showPart('part4')">Next</button>
 
 <p id="feedback3" class="feedback"></p>
 </div>
 
 <!-- PART 4 -->
 <div class="section hidden" id="part4">
-<h2>Part 4: Your Paragraph</h2>
+<h2>Your Paragraph</h2>
 
-<div class="model" id="paragraph">
-Your paragraph will appear here.
-</div>
+<div class="model" id="paragraph"></div>
 
-<p class="feedback">Now copy this paragraph into your notebook and add one more detail.</p>
+<p class="feedback">Copy this into your notebook and add one more detail.</p>
 </div>
 
 <script>
-let answers = {
-    city: "",
-    desc: "",
-    see: "",
-    do: "",
-    food: ""
-};
+let answers = {city:"",desc:"",see:"",do:"",food:""};
 
-function checkMC(el, correct) {
-    let siblings = el.parentElement.querySelectorAll(".choice");
-    siblings.forEach(s => s.classList.remove("selected"));
+function checkMC(el, correct){
+    let group = el.parentElement.querySelectorAll(".choice");
+    group.forEach(c=>c.classList.remove("selected"));
     el.classList.add("selected");
 
-    if (correct) {
-        el.style.background = "#22c55e";
-        el.style.color = "white";
-    } else {
-        el.style.background = "#ef4444";
-        el.style.color = "white";
-    }
+    el.style.background = correct ? "#22c55e" : "#ef4444";
+    el.style.color = "white";
 }
 
-function showPart(id) {
+function showPart(id){
     document.getElementById(id).classList.remove("hidden");
-    document.getElementById(id).scrollIntoView({behavior: "smooth"});
+    document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 
-function selectOne(el, group) {
-    document.querySelectorAll("." + group).forEach(item => item.classList.remove("selected"));
+function selectOne(el, group){
+    document.querySelectorAll("."+group).forEach(i=>i.classList.remove("selected"));
     el.classList.add("selected");
-    answers[group] = el.innerText;
+    answers[group]=el.innerText;
 }
 
-function generateParagraph() {
-    if (!answers.city || !answers.desc || !answers.see || !answers.do || !answers.food) {
-        document.getElementById("feedback3").innerText = "Please choose one answer from every group.";
+function generateParagraph(){
+    if(!answers.city||!answers.desc||!answers.see||!answers.do||!answers.food){
+        document.getElementById("feedback3").innerText="Choose one from each group.";
         return;
     }
 
-    document.getElementById("feedback3").innerText = "Great! Your paragraph is ready.";
+    document.getElementById("feedback3").innerText="Great!";
 
     document.getElementById("paragraph").innerHTML =
-        `<b>${answers.city}: A City to Visit</b><br><br>
-        ${answers.city} is a ${answers.desc} city. 
-        You can see ${answers.see}, and they make the city special. 
-        You can also ${answers.do}. 
-        If you feel hungry, you can try ${answers.food}. 
-        ${answers.city} is a wonderful place to visit.`;
+    `<b>${answers.city}</b> is an ${answers.desc} city. 
+    You can see ${answers.see}. 
+    You can ${answers.do}. 
+    You can try ${answers.food}. 
+    It is a great place to visit.`;
 
     showPart("part4");
 }
