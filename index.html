@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>City Writing Builder</title>
+<title>City Description Practice</title>
 
 <style>
 body {
@@ -11,11 +11,7 @@ body {
     margin: 0;
     padding: 20px;
 }
-
-h1 {
-    text-align: center;
-}
-
+h1 { text-align: center; }
 .section {
     background: white;
     padding: 20px;
@@ -24,224 +20,197 @@ h1 {
     border-radius: 15px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
-
-.drag-area {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.drag {
+.choice, .word {
+    display: inline-block;
     padding: 10px 14px;
-    background: #60a5fa;
-    color: white;
     margin: 6px;
     border-radius: 10px;
-    cursor: grab;
+    background: #e5e7eb;
+    cursor: pointer;
 }
-
-.box-container {
-    display: flex;
-    justify-content: space-around;
-    margin-top: 20px;
-    flex-wrap: wrap;
+.choice:hover, .word:hover { background: #bfdbfe; }
+.selected {
+    background: #60a5fa !important;
+    color: white;
 }
-
-.box {
-    width: 30%;
-    min-height: 150px;
-    border: 3px dashed #ccc;
-    border-radius: 12px;
-    padding: 10px;
-    background: #fafafa;
-}
-
 button {
     padding: 10px 15px;
-    margin: 10px;
+    margin: 10px 5px;
     border: none;
     border-radius: 10px;
     background: #3b82f6;
     color: white;
     cursor: pointer;
 }
-
-.hidden {
-    display: none;
-}
-
-textarea {
-    width: 95%;
-    height: 80px;
-    margin-top: 10px;
-    border-radius: 10px;
-    padding: 8px;
-}
-
-input {
-    padding: 8px;
-    margin: 5px;
-    border-radius: 8px;
-    border: 1px solid #aaa;
-}
-
-.example {
-    background: #eef6ff;
-    padding: 12px;
-    border-radius: 10px;
-    margin-bottom: 10px;
-}
-
+.hidden { display: none; }
 .feedback {
     font-weight: bold;
     margin-top: 10px;
+}
+.model {
+    background: #eef6ff;
+    padding: 15px;
+    border-radius: 12px;
+    line-height: 1.7;
 }
 </style>
 </head>
 
 <body>
 
-<h1>🌍 Build Your City Description</h1>
+<h1>🌍 City Description Practice</h1>
 
 <!-- PART 1 -->
 <div class="section">
-<h2>Part 1: Sort Your Ideas</h2>
-<p>Drag ideas into the correct group.</p>
+<h2>Part 1: What kind of idea is it?</h2>
+<p>Choose the correct category.</p>
 
-<div class="drag-area" id="items">
-    <div class="drag" draggable="true" data-type="see">skyscrapers</div>
-    <div class="drag" draggable="true" data-type="see">cherry blossoms</div>
-    <div class="drag" draggable="true" data-type="see">temples</div>
+<p><b>1. Tokyo Tower</b></p>
+<span class="choice" onclick="checkMC(this, true)">Thing to see</span>
+<span class="choice" onclick="checkMC(this, false)">Food</span>
+<span class="choice" onclick="checkMC(this, false)">Weather</span>
 
-    <div class="drag" draggable="true" data-type="do">visit museums</div>
-    <div class="drag" draggable="true" data-type="do">watch festivals</div>
-    <div class="drag" draggable="true" data-type="do">walk in parks</div>
+<p><b>2. Watch a festival</b></p>
+<span class="choice" onclick="checkMC(this, false)">Food</span>
+<span class="choice" onclick="checkMC(this, true)">Thing to do</span>
+<span class="choice" onclick="checkMC(this, false)">Location</span>
 
-    <div class="drag" draggable="true" data-type="food">ramen</div>
-    <div class="drag" draggable="true" data-type="food">street snacks</div>
-    <div class="drag" draggable="true" data-type="food">sushi</div>
-</div>
+<p><b>3. Ramen</b></p>
+<span class="choice" onclick="checkMC(this, false)">Thing to see</span>
+<span class="choice" onclick="checkMC(this, false)">Transport</span>
+<span class="choice" onclick="checkMC(this, true)">Food</span>
 
-<div class="box-container">
-    <div class="box" id="see"><b>Things to see</b></div>
-    <div class="box" id="do"><b>Things to do</b></div>
-    <div class="box" id="food"><b>Food</b></div>
-</div>
-
-<button onclick="checkPart1()">Check</button>
-<button onclick="resetPage()">Reset</button>
-
-<p id="feedback1" class="feedback"></p>
+<br>
+<button onclick="showPart('part2')">Next</button>
 </div>
 
 <!-- PART 2 -->
 <div class="section hidden" id="part2">
-<h2>Part 2: Add Sensory Words</h2>
+<h2>Part 2: Choose the best sensory word</h2>
 
-<div class="example">
-Example: ramen → hot, spicy  
-Example: market → busy, noisy  
-</div>
+<p><b>1. The market is very...</b></p>
+<span class="choice" onclick="checkMC(this, true)">noisy</span>
+<span class="choice" onclick="checkMC(this, false)">soft</span>
+<span class="choice" onclick="checkMC(this, false)">sweet</span>
 
-<p>Skyscrapers:</p>
-<input placeholder="word 1"> <input placeholder="word 2">
+<p><b>2. The flowers smell...</b></p>
+<span class="choice" onclick="checkMC(this, false)">loud</span>
+<span class="choice" onclick="checkMC(this, true)">fresh</span>
+<span class="choice" onclick="checkMC(this, false)">slippery</span>
 
-<p>Festival:</p>
-<input placeholder="word 1"> <input placeholder="word 2">
+<p><b>3. The noodles taste...</b></p>
+<span class="choice" onclick="checkMC(this, false)">crowded</span>
+<span class="choice" onclick="checkMC(this, true)">spicy</span>
+<span class="choice" onclick="checkMC(this, false)">pink</span>
 
-<p>Food:</p>
-<input placeholder="word 1"> <input placeholder="word 2">
-
-<button onclick="nextPart('part3')">Next</button>
+<br>
+<button onclick="showPart('part3')">Next</button>
 </div>
 
 <!-- PART 3 -->
 <div class="section hidden" id="part3">
-<h2>Part 3: Build Sentences</h2>
+<h2>Part 3: Build Your City Description</h2>
+<p>Click one choice from each group.</p>
 
-<div class="example">
-Use these patterns:
+<h3>Choose a city</h3>
+<span class="word city" onclick="selectOne(this, 'city')">Tokyo</span>
+<span class="word city" onclick="selectOne(this, 'city')">Osaka</span>
+<span class="word city" onclick="selectOne(this, 'city')">Harbin</span>
+<span class="word city" onclick="selectOne(this, 'city')">Dubai</span>
 
-1. You can see ______. It looks ______ and ______.  
-2. You can ______. It feels ______.  
-3. The food is ______ and ______.
-</div>
+<h3>Choose a general description</h3>
+<span class="word desc" onclick="selectOne(this, 'desc')">exciting and modern</span>
+<span class="word desc" onclick="selectOne(this, 'desc')">beautiful and peaceful</span>
+<span class="word desc" onclick="selectOne(this, 'desc')">busy and colorful</span>
 
-<textarea placeholder="Sentence 1"></textarea>
-<textarea placeholder="Sentence 2"></textarea>
-<textarea placeholder="Sentence 3"></textarea>
+<h3>Choose something to see</h3>
+<span class="word see" onclick="selectOne(this, 'see')">bright skyscrapers</span>
+<span class="word see" onclick="selectOne(this, 'see')">old temples</span>
+<span class="word see" onclick="selectOne(this, 'see')">beautiful gardens</span>
+<span class="word see" onclick="selectOne(this, 'see')">snow sculptures</span>
 
-<button onclick="nextPart('part4')">Next</button>
+<h3>Choose something to do</h3>
+<span class="word do" onclick="selectOne(this, 'do')">watch a lively festival</span>
+<span class="word do" onclick="selectOne(this, 'do')">walk through a quiet park</span>
+<span class="word do" onclick="selectOne(this, 'do')">visit a famous landmark</span>
+<span class="word do" onclick="selectOne(this, 'do')">take photos of scenic views</span>
+
+<h3>Choose food</h3>
+<span class="word food" onclick="selectOne(this, 'food')">hot and spicy noodles</span>
+<span class="word food" onclick="selectOne(this, 'food')">fresh and soft sushi</span>
+<span class="word food" onclick="selectOne(this, 'food')">crispy street food</span>
+<span class="word food" onclick="selectOne(this, 'food')">sweet local desserts</span>
+
+<br>
+<button onclick="generateParagraph()">Make My Paragraph</button>
+<button onclick="showPart('part4')">Next</button>
+
+<p id="feedback3" class="feedback"></p>
 </div>
 
 <!-- PART 4 -->
 <div class="section hidden" id="part4">
-<h2>Part 4: Write Your Paragraph</h2>
+<h2>Part 4: Your Paragraph</h2>
 
-<div class="example">
-Use your ideas:
-
-[City] is a ______ place.  
-You can see ______.  
-You can ______.  
-The food is ______.  
-It is a very ______ city.
+<div class="model" id="paragraph">
+Your paragraph will appear here.
 </div>
 
-<input placeholder="City name">
-
-<textarea style="height:150px;" placeholder="Write your paragraph here..."></textarea>
-
-<p class="feedback">🎯 Use sensory words + details!</p>
+<p class="feedback">Now copy this paragraph into your notebook and add one more detail.</p>
 </div>
 
 <script>
+let answers = {
+    city: "",
+    desc: "",
+    see: "",
+    do: "",
+    food: ""
+};
 
-// DRAG SYSTEM
-let dragged = null;
+function checkMC(el, correct) {
+    let siblings = el.parentElement.querySelectorAll(".choice");
+    siblings.forEach(s => s.classList.remove("selected"));
+    el.classList.add("selected");
 
-document.querySelectorAll('.drag').forEach(item => {
-    item.addEventListener('dragstart', () => dragged = item);
-});
-
-document.querySelectorAll('.box').forEach(box => {
-    box.addEventListener('dragover', e => e.preventDefault());
-    box.addEventListener('drop', () => {
-        if (dragged) box.appendChild(dragged);
-    });
-});
-
-// CHECK PART 1
-function checkPart1() {
-    let correct = true;
-
-    ["see", "do", "food"].forEach(id => {
-        document.querySelectorAll(`#${id} .drag`).forEach(el => {
-            if (el.dataset.type === id) {
-                el.style.border = "2px solid green";
-            } else {
-                el.style.border = "2px solid red";
-                correct = false;
-            }
-        });
-    });
-
-    document.getElementById("feedback1").innerText =
-        correct ? "🎉 Great! Now add details." : "❌ Check the red ones.";
-
-    if (correct) document.getElementById("part2").classList.remove("hidden");
+    if (correct) {
+        el.style.background = "#22c55e";
+        el.style.color = "white";
+    } else {
+        el.style.background = "#ef4444";
+        el.style.color = "white";
+    }
 }
 
-// NEXT PART
-function nextPart(id) {
+function showPart(id) {
     document.getElementById(id).classList.remove("hidden");
+    document.getElementById(id).scrollIntoView({behavior: "smooth"});
 }
 
-// RESET
-function resetPage() {
-    location.reload();
+function selectOne(el, group) {
+    document.querySelectorAll("." + group).forEach(item => item.classList.remove("selected"));
+    el.classList.add("selected");
+    answers[group] = el.innerText;
 }
 
+function generateParagraph() {
+    if (!answers.city || !answers.desc || !answers.see || !answers.do || !answers.food) {
+        document.getElementById("feedback3").innerText = "Please choose one answer from every group.";
+        return;
+    }
+
+    document.getElementById("feedback3").innerText = "Great! Your paragraph is ready.";
+
+    document.getElementById("paragraph").innerHTML =
+        `<b>${answers.city}: A City to Visit</b><br><br>
+        ${answers.city} is a ${answers.desc} city. 
+        You can see ${answers.see}, and they make the city special. 
+        You can also ${answers.do}. 
+        If you feel hungry, you can try ${answers.food}. 
+        ${answers.city} is a wonderful place to visit.`;
+
+    showPart("part4");
+}
 </script>
 
 </body>
