@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>City Writing Builder</title>
+
+<style>
+body {
+    font-family: "Century Gothic", sans-serif;
+    background: #f4f7fb;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.section {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    width: 85%;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.drag-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.drag {
+    padding: 10px 14px;
+    background: #60a5fa;
+    color: white;
+    margin: 6px;
+    border-radius: 10px;
+    cursor: grab;
+}
+
+.box-container {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.box {
+    width: 30%;
+    min-height: 150px;
+    border: 3px dashed #ccc;
+    border-radius: 12px;
+    padding: 10px;
+    background: #fafafa;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+textarea {
+    width: 95%;
+    height: 80px;
+    margin-top: 10px;
+    border-radius: 10px;
+    padding: 8px;
+}
+
+input {
+    padding: 8px;
+    margin: 5px;
+    border-radius: 8px;
+    border: 1px solid #aaa;
+}
+
+.example {
+    background: #eef6ff;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.feedback {
+    font-weight: bold;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌍 Build Your City Description</h1>
+
+<!-- PART 1 -->
+<div class="section">
+<h2>Part 1: Sort Your Ideas</h2>
+<p>Drag ideas into the correct group.</p>
+
+<div class="drag-area" id="items">
+    <div class="drag" draggable="true" data-type="see">skyscrapers</div>
+    <div class="drag" draggable="true" data-type="see">cherry blossoms</div>
+    <div class="drag" draggable="true" data-type="see">temples</div>
+
+    <div class="drag" draggable="true" data-type="do">visit museums</div>
+    <div class="drag" draggable="true" data-type="do">watch festivals</div>
+    <div class="drag" draggable="true" data-type="do">walk in parks</div>
+
+    <div class="drag" draggable="true" data-type="food">ramen</div>
+    <div class="drag" draggable="true" data-type="food">street snacks</div>
+    <div class="drag" draggable="true" data-type="food">sushi</div>
+</div>
+
+<div class="box-container">
+    <div class="box" id="see"><b>Things to see</b></div>
+    <div class="box" id="do"><b>Things to do</b></div>
+    <div class="box" id="food"><b>Food</b></div>
+</div>
+
+<button onclick="checkPart1()">Check</button>
+<button onclick="resetPage()">Reset</button>
+
+<p id="feedback1" class="feedback"></p>
+</div>
+
+<!-- PART 2 -->
+<div class="section hidden" id="part2">
+<h2>Part 2: Add Sensory Words</h2>
+
+<div class="example">
+Example: ramen → hot, spicy  
+Example: market → busy, noisy  
+</div>
+
+<p>Skyscrapers:</p>
+<input placeholder="word 1"> <input placeholder="word 2">
+
+<p>Festival:</p>
+<input placeholder="word 1"> <input placeholder="word 2">
+
+<p>Food:</p>
+<input placeholder="word 1"> <input placeholder="word 2">
+
+<button onclick="nextPart('part3')">Next</button>
+</div>
+
+<!-- PART 3 -->
+<div class="section hidden" id="part3">
+<h2>Part 3: Build Sentences</h2>
+
+<div class="example">
+Use these patterns:
+
+1. You can see ______. It looks ______ and ______.  
+2. You can ______. It feels ______.  
+3. The food is ______ and ______.
+</div>
+
+<textarea placeholder="Sentence 1"></textarea>
+<textarea placeholder="Sentence 2"></textarea>
+<textarea placeholder="Sentence 3"></textarea>
+
+<button onclick="nextPart('part4')">Next</button>
+</div>
+
+<!-- PART 4 -->
+<div class="section hidden" id="part4">
+<h2>Part 4: Write Your Paragraph</h2>
+
+<div class="example">
+Use your ideas:
+
+[City] is a ______ place.  
+You can see ______.  
+You can ______.  
+The food is ______.  
+It is a very ______ city.
+</div>
+
+<input placeholder="City name">
+
+<textarea style="height:150px;" placeholder="Write your paragraph here..."></textarea>
+
+<p class="feedback">🎯 Use sensory words + details!</p>
+</div>
+
+<script>
+
+// DRAG SYSTEM
+let dragged = null;
+
+document.querySelectorAll('.drag').forEach(item => {
+    item.addEventListener('dragstart', () => dragged = item);
+});
+
+document.querySelectorAll('.box').forEach(box => {
+    box.addEventListener('dragover', e => e.preventDefault());
+    box.addEventListener('drop', () => {
+        if (dragged) box.appendChild(dragged);
+    });
+});
+
+// CHECK PART 1
+function checkPart1() {
+    let correct = true;
+
+    ["see", "do", "food"].forEach(id => {
+        document.querySelectorAll(`#${id} .drag`).forEach(el => {
+            if (el.dataset.type === id) {
+                el.style.border = "2px solid green";
+            } else {
+                el.style.border = "2px solid red";
+                correct = false;
+            }
+        });
+    });
+
+    document.getElementById("feedback1").innerText =
+        correct ? "🎉 Great! Now add details." : "❌ Check the red ones.";
+
+    if (correct) document.getElementById("part2").classList.remove("hidden");
+}
+
+// NEXT PART
+function nextPart(id) {
+    document.getElementById(id).classList.remove("hidden");
+}
+
+// RESET
+function resetPage() {
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
